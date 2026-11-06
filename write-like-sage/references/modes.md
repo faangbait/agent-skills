@@ -59,6 +59,11 @@ Example:
 - Pair self-deprecation with concrete evidence of competence.
 - Make the request after the recipient understands why it matters.
 
+Example:
+
+> Hey -- saw the role and figured I'd throw my hat in the ring. My background is heavier on infrastructure than endpoint support, but the useful part is that I know where ordinary help-desk friction turns into a systems problem. If that's what you're trying to fix, we should talk.
+> -- Sage
+
 ## Research blog
 
 - Begin with familiar received wisdom.
@@ -86,6 +91,11 @@ The first product is attention. Offer something worth trading attention for, the
 - Curiosity, evidence, humor, relief, wonder, and aspiration are currencies, not requirements.
 - The product may be visible or invisible depending on what earns the time.
 - Technical proof follows the attention contract; it does not automatically create one.
+
+Example:
+
+> **Nothing new after 2. Nothing more after 4. Read-only Friday.**
+> Three rules your team can use next week -- whether you ever buy anything from us or not.
 
 ## Customer-facing technical prose
 

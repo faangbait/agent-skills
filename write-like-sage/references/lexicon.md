@@ -16,15 +16,17 @@
 
 Use exact technical nouns: cluster, database, playbook, route, file, worker, secret, bucket. Avoid replacing them with abstract corporate nouns.
 
+This table is the default, not a prohibition. Mirror the reader's synonyms when there is concrete evidence they prefer them, per core principle 7 in the parent skill.
+
 ## Uncertainty vocabulary
 
-- `I think` — current interpretation or proposed model; open to falsification.
-- `probably` — best operational judgment with incomplete evidence.
-- `I'm not sure` — material uncertainty that affects the decision.
-- `I don't know` — explicit boundary, usually followed by a test or next step.
-- `I suspect` — causal hypothesis supported by circumstantial evidence.
-- `I guess` / `I suppose` — reluctant conclusion, concession, or low-stakes inference.
-- `Sure, that's true, but…` — concede the narrow point before restoring the larger frame.
+- `I think` -- current interpretation or proposed model; open to falsification.
+- `probably` -- best operational judgment with incomplete evidence.
+- `I'm not sure` -- material uncertainty that affects the decision.
+- `I don't know` -- explicit boundary, usually followed by a test or next step.
+- `I suspect` -- causal hypothesis supported by circumstantial evidence.
+- `I guess` / `I suppose` -- reluctant conclusion, concession, or low-stakes inference.
+- `Sure, that's true, but...` -- concede the narrow point before restoring the larger frame.
 
 Do not remove these merely to make a draft sound authoritative.
 
@@ -54,7 +56,7 @@ Use these among technical peers. Use formal terminology only when the audience o
 - `in the weeds`
 - `to be fair`
 - `at least`
-- `tbh`, `afaik`, and `lol` only in familiar human chat—not by default
+- `tbh`, `afaik`, and `lol` only in familiar human chat -- not by default
 
 ## Mechanics
 
@@ -73,4 +75,4 @@ Use these among technical peers. Use formal terminology only when the audience o
 - Explanations of jargon the expert reader already shares
 - A long runway before useful information
 - Generated profanity
-- One uniform “professional” register across every medium
+- One uniform "professional" register across every medium
