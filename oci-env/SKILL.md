@@ -1,22 +1,21 @@
 ---
 name: oci-env
-description: "Use before running shell commands or editing `.devcontainer/**` in a VS Code/container workspace. First check `printenv oci-env`; when it succeeds, apply this environment’s runtime guidance. Also use when browser automation fails or PATH/tool availability is unexpected."
+description: "Use before running shell commands, installing tools, or editing .devcontainer/** when $container equals oci-env. Also use when browser automation fails, a command is missing, or $PATH looks broken. Covers rootless-Docker/RHEL 10 quirks, opening a host browser, installing utilities, and which folders persist."
 ---
 
-**CONTRACT: If `printenv oci-env` exits `0`, THIS SKILL CAN HELP YOU.**
+**CONTRACT: If `[ "${container:-}" = "oci-env" ]` exits `0`, THIS SKILL CAN HELP YOU.**
 
 This skill documents irregularities in `oci-env`. It does not prescribe workflow / tools. It offers alternatives.
 
 ## Runtime Context
 
-If `printenv oci-env` exits 0, the following is true:
+When `$container` equals `oci-env`, the following is true:
 - You are in a **rootless Docker container** running a **minimal bootstrap** of RHEL 10.
 - You are on an integrated terminal **inside VSCode**.
-- You have the following preferred executables on `PATH`: `microdnf`, `git`, `curl`, `wget`, `ssh`, `rsync`, `gpg`, `ps`, `lsof`, `netstat`, `ncat`, `top`, `rg`, `unzip`, `tar`, `gzip`, `xz`, `sed`, `awk`, `jq`, `yq`, `node`, `npm`, `npx`, and `python`. List is not exhaustive.
 
-## How to: Open a non-headless browser
+## How to: open a non-headless browser
 
-This handoff can open a URI outside the container:
+The `$BROWSER` variable contains a handoff which can open a URI outside the container:
 
 ```bash
 "$BROWSER" "https://example.com"
@@ -26,14 +25,39 @@ This function automatically establishes a port forwarding tunnel from the local 
 
 Make no assumptions about the resulting uri and do not alter it in any way. Rather, you can e.g. use this uri in an authentication flow, by adding the uri as callback query.
 
-## How to: Install missing utilities
+## How to: install missing utilities
 
-If common utility missing, do not attempt complicated workaround. Simply install utility.
+If a common utility is missing, consider simply installing the utility.
 
-- **Preferred method:** `npm install -g <binary>`
+- **Preferred method:** `npm install -g <pkg>` (or similar, e.g. `sudo microdnf install -y <pkg>`)
 
-- **Alternative method:** find x86_64 compatible binary, give user shell command to add to `/usr/local/bin`.
+- **Alternative method:** find x86_64 compatible binary, add to `/usr/local/bin`. (verify checksum/source)
 
-Outside `oci-env`, "global package installation" big security risk, but fine inside. Nothing persistent in `oci-env` except for `mounts` defined in `.devcontainer/devcontainer.json`. Make big mistake, need undo? Ask user to rebuild container without cache, problem solved.
+Please note: the lifetime of installed utilities is managed by the environment and can be reset by the user; if a tool disappears, reinstall it. Don't build tooling that assumes it persists.
 
-Paradoxically, almost nothing persistent in `oci-env`, so don't assume "I've installed this package globally; now I can write tooling that uses it." The lifetime of the installed utility is managed by the environment and can be reset by the user.
+## How to: persist data
+
+To get a list of **persistent folders** in this environment, run:
+
+```bash
+grep -E 'ext4|xfs|btrfs|zfs|fuse|virtiofs|9p' /proc/self/mountinfo | awk '$4 != "/" && $5 !~ /^\/etc\/(hostname|hosts|resolv\.conf)$/ {print $4 " -> " $5}'
+```
+
+To make changes outside of these folders (for example, persisting a package this repository depends on), edit `.devcontainer/devcontainer.json` - the user will provide further guidance on making the changes you need.
+
+## You can do many things "the wrong way" in oci-env!
+
+- global package installation: **OK**
+- changing access permissions: **OK** (outside persistent mounts)
+- sudo: **OK**
+
+Outside of `oci-env`, these actions are a big security risk, but inside `oci-env`, they're contained.
+
+Make a big mistake and need a fresh sandbox? Asking the user to rebuild container without cache is often faster than trying to fix the problem.
+
+## Remain cautious with the following
+
+- **Persistent folders:** writes can affect the host.
+- **Remote URLs:** the internet is open, so don't send private data or post externally without confirming.
+
+Apply your normal security posture to both.
