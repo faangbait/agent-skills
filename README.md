@@ -17,15 +17,42 @@ Each skill lives in its own directory with a `SKILL.md` file and any supporting
 assets it needs.
 
 ## Installation
-I recommend using the `Releases` section in the sidebar to download the specific
-skill(s) you want as a zip file. Then, simply unzip it to user or repository scope.
+
+Each skill is released independently. Tag format: `skill-name/vMAJOR.MINOR.PATCH`.
+Each release has one asset, `skill-name.zip`, which unzips to `skill-name/`.
+
+Find the latest release of a skill and install it:
+
+```sh
+SKILL=oci-env                  # skill directory name
+DEST=~/.claude/skills          # user or repository skill location (e.g. .claude/skills, .agents/skills)
+
+url=$(
+  curl -fsSL "https://api.github.com/repos/faangbait/agent-skills/releases?per_page=100" |
+  jq -r --arg s "$SKILL" '
+    [.[] | select(.tag_name | test("^" + $s + "/v[0-9]+\\.[0-9]+\\.[0-9]+$"))
+         | {v: (.tag_name | ltrimstr($s + "/v") | split(".") | map(tonumber)),
+            url: (.assets[] | select(.name == ($s + ".zip")) | .browser_download_url)}]
+    | sort_by(.v) | last | .url // empty'
+)
+[ -n "$url" ] || { echo "No release found for $SKILL" >&2; exit 1; }
+
+echo "Installing $url"
+curl -fsSLo "/tmp/$SKILL.zip" "$url" && mkdir -p "$DEST" && unzip -oq "/tmp/$SKILL.zip" -d "$DEST"
+```
+
+Notes:
+
+- Releases are matched by tag prefix (`$SKILL/v`) and sorted by semantic version,
+  not by publish date. Legacy `vX.Y.Z` releases (all skills in one) are ignored.
+- Unauthenticated GitHub API calls are rate limited (60/hour). Add
+  `-H "Authorization: Bearer $GITHUB_TOKEN"` if needed.
+- To pin a version, download
+  `https://github.com/faangbait/agent-skills/releases/download/$SKILL/vX.Y.Z/$SKILL.zip`.
+- Or browse the `Releases` sidebar and download manually.
 
 See the official [Codex skills documentation](https://developers.openai.com/codex/skills/#where-to-save-skills)
 for supported locations, symlinks, and skill discovery behavior.
-
-Note that individual skill releases are not independently versioned. A version bump on
-any skill bumps every skill. Just because a skill has a new version number, that doesn't
-mean it's been changed.
 
 ## Available Skills
 

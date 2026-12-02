@@ -3,7 +3,7 @@ name: Release Skills
 on:
   push:
     tags:
-      - "v[0-9]*"
+      - "*/v[0-9]*.[0-9]*.[0-9]*"
 
 permissions:
   contents: write
@@ -12,20 +12,39 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
+      - name: Parse skill tag
+        id: tag
+        run: |
+          if [[ ! "$GITHUB_REF_NAME" =~ ^([a-z0-9]+(-[a-z0-9]+)*)/v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo "::error::Tag '$GITHUB_REF_NAME' must match skill-name/vMAJOR.MINOR.PATCH"
+            exit 1
+          fi
+          echo "skill=${BASH_REMATCH[1]}" >> "$GITHUB_OUTPUT"
+
       - name: Check out tagged revision
         uses: actions/checkout@v6
         with:
+          fetch-depth: 0
           persist-credentials: false
 
-      - name: Package skills
-        run: .github/sh/package-skills.sh "$GITHUB_SHA"
+      - name: Package skill
+        env:
+          SKILL: ${{ steps.tag.outputs.skill }}
+        run: .github/sh/package-skills.sh "$GITHUB_SHA" dist "$SKILL"
 
       - name: Create GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: >-
-          gh release create "$GITHUB_REF_NAME" dist/*.zip
-          --repo "$GITHUB_REPOSITORY"
-          --title "$GITHUB_REF_NAME"
-          --generate-notes
-          --verify-tag
+          SKILL: ${{ steps.tag.outputs.skill }}
+        run: |
+          VERSION="${GITHUB_REF_NAME#*/}"
+          # Previous release of this skill: next tag below this one in semver order
+          PREV_TAG=$(git tag --list "${SKILL}/v*" --sort=-v:refname | grep -xF -A1 "$GITHUB_REF_NAME" | sed -n '2p' || true)
+
+          gh release create "$GITHUB_REF_NAME" dist/*.zip \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "$SKILL $VERSION" \
+            --generate-notes \
+            ${PREV_TAG:+--notes-start-tag "$PREV_TAG"} \
+            --latest=false \
+            --verify-tag

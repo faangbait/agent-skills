@@ -4,6 +4,7 @@ set -euo pipefail
 
 revision="${1:-HEAD}"
 output_dir="${2:-dist}"
+only_skill="${3:-}"
 
 mkdir -p "$output_dir"
 
@@ -13,6 +14,11 @@ skill_count=0
 while IFS= read -r -d '' skill_file; do
   skill_dir="${skill_file%/SKILL.md}"
   skill_name="${skill_dir##*/}"
+
+  if [[ -n "$only_skill" && "$skill_name" != "$only_skill" ]]; then
+    continue
+  fi
+
   archive_path="$output_dir/$skill_name.zip"
 
   if [[ -n "${archive_names[$skill_name]:-}" ]]; then
@@ -40,6 +46,7 @@ done < <(
 )
 
 if ((skill_count == 0)); then
-  printf 'No directories containing SKILL.md found at %s\n' "$revision" >&2
+  printf 'No directories containing SKILL.md found at %s%s\n' \
+    "$revision" "${only_skill:+ for skill \"$only_skill\"}" >&2
   exit 1
 fi
