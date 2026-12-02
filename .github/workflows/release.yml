@@ -54,7 +54,7 @@ jobs:
           # Previous release of this skill: next tag below this one in semver order
           PREV_TAG=$(git tag --list "${SKILL}/v*" --sort=-v:refname | grep -xF -A1 "$TAG" | sed -n '2p' || true)
 
-          gh release create "$TAG" dist/*.zip \
+          gh release create "$TAG" dist/*.zip dist/*.tar.gz \
             --repo "$GITHUB_REPOSITORY" \
             --title "$SKILL $VERSION" \
             --generate-notes \

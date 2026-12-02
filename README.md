@@ -19,7 +19,8 @@ assets it needs.
 ## Installation
 
 Each skill is released independently. Tag format: `skill-name/vMAJOR.MINOR.PATCH`.
-Each release has one asset, `skill-name.zip`, which unzips to `skill-name/`.
+Each release has two assets with identical contents, `skill-name.zip` and
+`skill-name.tar.gz`, which both extract to `skill-name/`.
 
 Find the latest release of a skill and install it:
 
@@ -32,27 +33,26 @@ url=$(
   jq -r --arg s "$SKILL" '
     [.[] | select(.tag_name | test("^" + $s + "/v[0-9]+\\.[0-9]+\\.[0-9]+$"))
          | {v: (.tag_name | ltrimstr($s + "/v") | split(".") | map(tonumber)),
-            url: (.assets[] | select(.name == ($s + ".zip")) | .browser_download_url)}]
+            url: (.assets[] | select(.name == ($s + ".tar.gz")) | .browser_download_url)}]
     | sort_by(.v) | last | .url // empty'
 )
 [ -n "$url" ] || { echo "No release found for $SKILL" >&2; exit 1; }
 
 echo "Installing $url"
-curl -fsSLo "/tmp/$SKILL.zip" "$url" && mkdir -p "$DEST" && unzip -oq "/tmp/$SKILL.zip" -d "$DEST"
+mkdir -p "$DEST" && curl -fsSL "$url" | tar -xzf - -C "$DEST"
 ```
+
+A `.zip` is also provided alongside each `.tar.gz`.
 
 Notes:
 
 - Releases are matched by tag prefix (`$SKILL/v`) and sorted by semantic version,
-  not by publish date. Legacy `vX.Y.Z` releases (all skills in one) are ignored.
+  not by publish date.
 - Unauthenticated GitHub API calls are rate limited (60/hour). Add
   `-H "Authorization: Bearer $GITHUB_TOKEN"` if needed.
 - To pin a version, download
-  `https://github.com/faangbait/agent-skills/releases/download/$SKILL/vX.Y.Z/$SKILL.zip`.
+  `https://github.com/faangbait/agent-skills/releases/download/$SKILL/vX.Y.Z/$SKILL.tar.gz`.
 - Or browse the `Releases` sidebar and download manually.
-
-See the official [Codex skills documentation](https://developers.openai.com/codex/skills/#where-to-save-skills)
-for supported locations, symlinks, and skill discovery behavior.
 
 ## Available Skills
 

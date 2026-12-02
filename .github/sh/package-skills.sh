@@ -19,7 +19,6 @@ while IFS= read -r -d '' skill_file; do
     continue
   fi
 
-  archive_path="$output_dir/$skill_name.zip"
 
   if [[ -n "${archive_names[$skill_name]:-}" ]]; then
     printf 'Duplicate skill directory name "%s": %s and %s\n' \
@@ -28,13 +27,16 @@ while IFS= read -r -d '' skill_file; do
   fi
 
   archive_names["$skill_name"]="$skill_dir"
-  git archive \
-    --format=zip \
-    --prefix="$skill_name/" \
-    --output="$archive_path" \
-    "$revision:$skill_dir"
+  for format in zip tar.gz; do
+    archive_path="$output_dir/$skill_name.$format"
+    git archive \
+      --format="$format" \
+      --prefix="$skill_name/" \
+      --output="$archive_path" \
+      "$revision:$skill_dir"
 
-  printf 'Created %s from %s\n' "$archive_path" "$skill_dir"
+    printf 'Created %s from %s\n' "$archive_path" "$skill_dir"
+  done
   ((skill_count += 1))
 done < <(
   git ls-tree -r --name-only -z "$revision" |
