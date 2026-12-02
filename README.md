@@ -116,6 +116,19 @@ recommended text-to-alias mappings.
 
 See [`ssml/SKILL.md`](ssml/SKILL.md) for the complete reference.
 
+### `standardized-devcontainers`
+
+Audits and migrates a repository's dev container to the faangbait standard: a
+prebuilt `faangbait/workspaces` image, `dnf-features` (agents, `secure-containers`,
+...) and a pinned `devcontainer-lock.json`. It first reads recent commits of
+the repos that build those images and features (`scripts/recent-changes.sh`),
+then audits, migrating legacy config such as baked-in agents and the old SSM
+proxy workaround. Project-specific settings are preserved, and a different
+base image or `build:` is never replaced without asking.
+
+See [`standardized-devcontainers/SKILL.md`](standardized-devcontainers/SKILL.md)
+for the standard and workflow.
+
 ### `write-like-sage`
 
 Draft, rewrite, edit, or critique text in Sage's established voice. 
