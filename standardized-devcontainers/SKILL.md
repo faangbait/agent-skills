@@ -1,6 +1,6 @@
 ---
 name: standardized-devcontainers
-description: Audit and migrate a repository's dev container config (.devcontainer/devcontainer.json, .devcontainer.json, devcontainer-lock.json) to the faangbait standard - a prebuilt faangbait/workspaces image plus ghcr.io/faangbait/dnf-features features (agents, secure-containers, terraform, ...) and a pinned lock file. Use when the user asks to standardize, normalize, audit, migrate, fix, update, or add a devcontainer or dev container, when a repo's .devcontainer is missing, hand-built, or stale, or when devcontainer features or the lock file are out of date. Starts by reading recent commits of the repos that build these images and features.
+description: Audit and migrate a repository's dev container config (.devcontainer/devcontainer.json, .devcontainer.json, devcontainer-lock.json) to the faangbait standard - a prebuilt faangbait/workspaces image plus ghcr.io/faangbait/dnf-features features (agents, secure-containers, terraform, ...) and a pinned lock file. Use when the user asks to standardize, normalize, audit, migrate, fix, update, or add a devcontainer or dev container, when a repo's .devcontainer is missing, hand-built, or stale, or when devcontainer features, agent skills, or the lock file are out of date. Starts by reading recent commits of the repos that build these images and features.
 ---
 
 The standard is defined by two upstream repos that change often. Do not trust a remembered standard: read what changed first, then audit.
@@ -31,6 +31,11 @@ If an upstream change contradicts section 2, follow upstream and tell the user t
     "name": "<project>",
     "image": "faangbait/workspaces:<tag>",
     "features": {
+        // standard on every devcontainer; installs skills, the agent features below expose them
+        // some devcontainers may have more skills
+        "ghcr.io/faangbait/dnf-features/faangbait-skills:1": {
+            "skills": "human-in-the-loop-runbook standardized-devcontainers intree-memory write-like-sage"
+        },
         "ghcr.io/faangbait/dnf-features/claude:1": {        // agents: whichever the project uses
             // for python development, install astral plugins; for frontend, install playwright/chrome-devtools-mcp
             "pluginMarketplaces": "anthropics/claude-plugins-official astral-sh/agent-plugins",
@@ -51,6 +56,7 @@ If an upstream change contradicts section 2, follow upstream and tell the user t
 
 **Features.**
 - Agent CLIs are features, not baked into images: `claude`, `codex`, `gemini`, `grok`, `opencode`. Nothing installs by default; each project lists the agents it wants. Options: `agentVersion` (empty pins the newest at build time), plus `pluginMarketplaces`, `plugins` (`plugin@marketplace`), and for claude `pluginScope`. Plugin installs are best-effort and never fail container creation.
+- `faangbait-skills` is standard on every devcontainer. It downloads released skills from `faangbait/agent-skills` into `/usr/local/share/agent-skills/`; the `claude`, `codex`, `grok`, and `opencode` features link that directory into their agent at container creation, so feature order does not matter. `gemini` is not listed as a consumer; check its `NOTES.md` before promising skills there. The default list is `human-in-the-loop-runbook standardized-devcontainers intree-memory write-like-sage`; keep any other skills the project already lists. Option `skills`: space-separated `name` (newest release, baked at build time) or `name@X.Y.Z` (exact pin). Empty or `all` installs every released skill. Never list `oci-env`: it is baked into the image, `all` skips it, and naming it fails the build. An unknown skill or version fails the build. `human-in-the-loop-runbook` pages an external escalation endpoint via `curl` when an agent is stuck (`ESCALATION_WEBHOOK_URL` overrides it).
 - `secure-containers` is the container engine to use. `docker-in-docker` (privileged) and `docker-outside-of-docker` (host socket) are root-equivalent on the host; flag them and ask why.
 - Baked-in features: `terraform`, `kubectl-helm-minikube`, `aws-cli` (already in every image).
 - Pin the major (`:1`). Releases auto-bump patch versions; the lock file pins them.
@@ -71,6 +77,9 @@ List every deviation before editing. Check for:
 | Agent CLIs installed by a project script, or the project relies on agents being in the image | Replace with agent features. |
 | `postCreateCommand` running `rm /etc/ssh/ssh_config.d/99-devcontainer.conf` | Obsolete. Remove. |
 | Project re-declares `portable-agents`, `/var/llms` env vars, or installs the aws CLI | Obsolete. Remove. |
+| `faangbait-skills` feature missing | Add it with the default skill list. Without it, agent features have no shared skills to link. |
+| `faangbait-skills` has empty `skills` or `all` | Ask. Replace with the explicit default list unless the user wants every released skill. |
+| Skill name that has no release in `faangbait/agent-skills` | Fix the name or pin; the build fails on unknown skills. |
 | Docker-in-Docker / Docker-outside-of-Docker | Flag; propose `secure-containers`. |
 | Feature ID off by a typo, another registry path, or an unpinned major | Fix. |
 | Feature pinned to an exact version (`:1.0.6`) | Ask before loosening to `:1`. |
