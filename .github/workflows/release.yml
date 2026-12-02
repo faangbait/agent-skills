@@ -42,7 +42,12 @@ jobs:
       - name: Package skill
         env:
           SKILL: ${{ steps.tag.outputs.skill }}
-        run: .github/sh/package-skills.sh "$(git rev-parse HEAD)" dist "$SKILL"
+        run: |
+          git cat-file -e "HEAD:$SKILL/SKILL.md" || { echo "::error::$SKILL/SKILL.md not found"; exit 1; }
+          mkdir dist
+          for format in zip tar.gz; do
+            git archive --format="$format" --prefix="$SKILL/" --output="dist/$SKILL.$format" "HEAD:$SKILL"
+          done
 
       - name: Create GitHub release
         env:
