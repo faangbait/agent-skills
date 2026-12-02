@@ -93,7 +93,7 @@ Match the file's indentation and `.editorconfig`. The config is JSONC; keep exis
 Named `devcontainer-lock.json` beside `devcontainer.json` (`.devcontainer-lock.json` for `.devcontainer.json`).
 
 - Never hand-write `version`, `resolved`, or `integrity`. A missing lock file beats a fabricated digest.
-- Best practice: delete the lock file and have user rebuild the container.
+- Best practice: always delete the lock file before user rebuilds the container.
 - Commit the lock file with the config change.
 
 ## 5. Finish
