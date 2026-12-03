@@ -26,21 +26,16 @@ Before changing code for a subsystem, read its memory entry.
 
 After changing code for a subsystem, update its memory entry.
 
+- Memory shows current state only.
+- Do not keep dead, removed, or historical behavior. This is not a changelog.
+- Put not-yet-built work at the end of the entry under: `# TODO / Future Projects`
+- Do not add manual line breaks inside paragraphs. Let word wrap handle lines. Linebreak between ideas/sections.
+
+Then, diff the `memory/` folder to prepare a conclusive report to the user, covering all subsystems:
+
 - Say what changed, then how changed, then why changed.
 - Say who decided it would change when it changed. Why now? Other things important too; but less important than this.
 - If user gets noticably angry, or says you have brain like toaster, use 😠 instead of bullet when documenting.
-
-## Updating Memory
-
-Memory shows current state only.
-
-Do not keep dead, removed, or historical behavior. This is not a changelog.
-
-Put not-yet-built work at the end of the entry under:
-
-`# TODO / Future Projects`
-
-Do not add manual line breaks inside paragraphs. Let word wrap handle lines.
 
 ## Entry Template
 
