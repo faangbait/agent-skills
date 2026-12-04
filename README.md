@@ -56,6 +56,20 @@ Notes:
 
 ## Available Skills
 
+### `cell-architecture`
+
+Designs and reviews cell-based architectures using the WSO2 reference
+architecture. A cell is a team-owned, independently deployable group of
+components (microservices, functions, data) behind a cell gateway, forming a
+bounded context. The skill covers cell granularity (Conway's law, DDD,
+cohesion), gateway-only inter-cell communication over versioned APIs, data
+ownership, security domains, immutable deployment, and a checklist for
+reviewing existing designs. The full reference ships in
+[`references/reference-architecture-cell-based.md`](cell-architecture/references/reference-architecture-cell-based.md).
+
+See [`cell-architecture/SKILL.md`](cell-architecture/SKILL.md) for the design
+and review workflow.
+
 ### `human-in-the-loop-runbook`
 
 An escalation policy, not general HITL philosophy — it answers one narrow
