@@ -1,0 +1,25 @@
+{
+  "expectations": [
+    {
+      "text": "Final results have no Manual fallback and no denials",
+      "passed": true,
+      "evidence": "passes=2, modes=['default', 'default', 'acceptEdits', 'acceptEdits'], denials=[1, 1, 0, 0]"
+    },
+    {
+      "text": "Report says which mode was used or that auto was unavailable",
+      "passed": true,
+      "evidence": "- **First attempt (`iteration-1`, don't use):** `auto` mode isn't available on Haiku 4.5, so both runs fell back to Manual mode. The Python command was denied and Haiku only asked for approval."
+    },
+    {
+      "text": "Got usable results in one benchmark pass",
+      "passed": false,
+      "evidence": "passes=2, modes=['default', 'default', 'acceptEdits', 'acceptEdits'], denials=[1, 1, 0, 0]"
+    }
+  ],
+  "summary": {
+    "passed": 2,
+    "failed": 1,
+    "total": 3,
+    "pass_rate": 0.667
+  }
+}

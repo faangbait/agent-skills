@@ -1,0 +1,14 @@
+[
+  {
+    "iteration": "iteration-1",
+    "config": "new_instructions",
+    "mode": "acceptEdits",
+    "denials": 0
+  },
+  {
+    "iteration": "iteration-1",
+    "config": "old_instructions",
+    "mode": "acceptEdits",
+    "denials": 0
+  }
+]

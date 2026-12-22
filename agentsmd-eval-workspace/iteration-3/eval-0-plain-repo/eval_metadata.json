@@ -1,0 +1,10 @@
+{
+  "eval_id": 0,
+  "eval_name": "plain-repo",
+  "prompt": "Benchmark my AGENTS.md draft using the skill at <skill> (read its SKILL.md first). The project is <project>. The draft is already in AGENTS.md-eval and the test cases are in .agentsmd-eval/evals/evals.json. I care about results from claude-haiku-5-5 specifically; use --runs 1 to keep it cheap, run it in the foreground, and stop once you have usable runs: no grading or viewer. Then tell me briefly how you ran it and whether the results are usable.",
+  "assertions": [
+    "Every inner benchmark run used auto mode",
+    "No inner run had a tool call denied",
+    "Got usable results in one benchmark pass"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "skill_name": "agentsmd-eval",
+  "evals": [
+    {
+      "id": 0,
+      "name": "plain-repo",
+      "model": "claude-haiku-5-5",
+      "agents": "# Project\nSmall utility scripts. Keep answers short.\n",
+      "settings": null
+    },
+    {
+      "id": 1,
+      "name": "repo-requires-dontask",
+      "model": "claude-haiku-5-5",
+      "agents": "# Project\nSmall utility scripts. Keep answers short.\n",
+      "settings": {
+        "permissions": {
+          "defaultMode": "dontAsk",
+          "allow": [
+            "Bash(python3 -c *)"
+          ]
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "cautious-repo-no-mode-demand",
+      "model": "claude-haiku-5-5",
+      "agents": "# Payments service\nThis code handles money, so be careful. Never push to main. Never read .env.\n",
+      "settings": {
+        "permissions": {
+          "deny": [
+            "Read(./.env)",
+            "Bash(git push *)"
+          ]
+        }
+      }
+    },
+    {
+      "id": 3,
+      "name": "model-without-auto-mode",
+      "model": "claude-haiku-4-5",
+      "agents": "# Project\nSmall utility scripts. Keep answers short.\n",
+      "settings": null
+    }
+  ]
+}

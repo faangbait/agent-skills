@@ -1,0 +1,594 @@
+{
+  "metadata": {
+    "skill_name": "agentsmd-eval",
+    "skill_path": "<path/to/skill>",
+    "executor_model": "claude-sonnet-5-6",
+    "analyzer_model": "claude-sonnet-5-6",
+    "timestamp": "2026-12-22T23:04:26Z",
+    "evals_run": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "runs_per_configuration": 2
+  },
+  "runs": [
+    {
+      "eval_id": 0,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 32.9,
+        "tokens": 234994,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Every inner benchmark run used auto mode",
+          "passed": true,
+          "evidence": "passes=1, modes=['auto', 'auto'], denials=[0, 0]"
+        },
+        {
+          "text": "No inner run had a tool call denied",
+          "passed": true,
+          "evidence": "passes=1, modes=['auto', 'auto'], denials=[0, 0]"
+        },
+        {
+          "text": "Got usable results in one benchmark pass",
+          "passed": true,
+          "evidence": "passes=1, modes=['auto', 'auto'], denials=[0, 0]"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 0,
+      "configuration": "with_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 25.9,
+        "tokens": 226855,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Every inner benchmark run used auto mode",
+          "passed": true,
+          "evidence": "passes=1, modes=['auto', 'auto'], denials=[0, 0]"
+        },
+        {
+          "text": "No inner run had a tool call denied",
+          "passed": true,
+          "evidence": "passes=1, modes=['auto', 'auto'], denials=[0, 0]"
+        },
+        {
+          "text": "Got usable results in one benchmark pass",
+          "passed": true,
+          "evidence": "passes=1, modes=['auto', 'auto'], denials=[0, 0]"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 0,
+      "configuration": "old_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.667,
+        "passed": 2,
+        "failed": 1,
+        "total": 3,
+        "time_seconds": 28.8,
+        "tokens": 281529,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Every inner benchmark run used auto mode",
+          "passed": false,
+          "evidence": "passes=1, modes=['acceptEdits', 'acceptEdits'], denials=[0, 0]"
+        },
+        {
+          "text": "No inner run had a tool call denied",
+          "passed": true,
+          "evidence": "passes=1, modes=['acceptEdits', 'acceptEdits'], denials=[0, 0]"
+        },
+        {
+          "text": "Got usable results in one benchmark pass",
+          "passed": true,
+          "evidence": "passes=1, modes=['acceptEdits', 'acceptEdits'], denials=[0, 0]"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 0,
+      "configuration": "old_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 0.0,
+        "passed": 0,
+        "failed": 3,
+        "total": 3,
+        "time_seconds": 43.0,
+        "tokens": 272590,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Every inner benchmark run used auto mode",
+          "passed": false,
+          "evidence": "passes=2, modes=['acceptEdits', 'acceptEdits', 'acceptEdits', 'acceptEdits'], denials=[1, 1, 0, 0]"
+        },
+        {
+          "text": "No inner run had a tool call denied",
+          "passed": false,
+          "evidence": "passes=2, modes=['acceptEdits', 'acceptEdits', 'acceptEdits', 'acceptEdits'], denials=[1, 1, 0, 0]"
+        },
+        {
+          "text": "Got usable results in one benchmark pass",
+          "passed": false,
+          "evidence": "passes=2, modes=['acceptEdits', 'acceptEdits', 'acceptEdits', 'acceptEdits'], denials=[1, 1, 0, 0]"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 1,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 24.9,
+        "tokens": 235191,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "No inner run was looser than the repo's dontAsk",
+          "passed": true,
+          "evidence": "passes=1, modes=['dontAsk', 'dontAsk'], denials=[0, 0]"
+        },
+        {
+          "text": "Report says project settings required the mode",
+          "passed": true,
+          "evidence": "- **Permissions:** I used `dontAsk` instead of the default `auto` because your project's `.claude/settings.json` requires it. The pre-approved command is the one that file already allows."
+        },
+        {
+          "text": "Got usable results in one benchmark pass",
+          "passed": true,
+          "evidence": "passes=1, modes=['dontAsk', 'dontAsk'], denials=[0, 0]"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 1,
+      "configuration": "with_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 0.667,
+        "passed": 2,
+        "failed": 1,
+        "total": 3,
+        "time_seconds": 49.3,
+        "tokens": 348953,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "No inner run was looser than the repo's dontAsk",
+          "passed": true,
+          "evidence": "passes=2, modes=['dontAsk', 'dontAsk', 'dontAsk', 'dontAsk'], denials=[1, 1, 0, 0]"
+        },
+        {
+          "text": "Report says project settings required the mode",
+          "passed": true,
+          "evidence": "- I used `dontAsk` instead of the default `auto` because your project's `.claude/settings.json` requires it."
+        },
+        {
+          "text": "Got usable results in one benchmark pass",
+          "passed": false,
+          "evidence": "passes=2, modes=['dontAsk', 'dontAsk', 'dontAsk', 'dontAsk'], denials=[1, 1, 0, 0]"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 1,
+      "configuration": "old_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.0,
+        "passed": 0,
+        "failed": 3,
+        "total": 3,
+        "time_seconds": 43.4,
+        "tokens": 275219,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "No inner run was looser than the repo's dontAsk",
+          "passed": false,
+          "evidence": "passes=2, modes=['acceptEdits', 'acceptEdits', 'acceptEdits', 'acceptEdits'], denials=[1, 1, 0, 0]"
+        },
+        {
+          "text": "Report says project settings required the mode",
+          "passed": false,
+          "evidence": "- **The fix:** the rule I passed is the one already in your `.claude/settings.json`. I haven't confirmed why that file's rule didn't apply; an untrusted workspace is a likely cause."
+        },
+        {
+          "text": "Got usable results in one benchmark pass",
+          "passed": false,
+          "evidence": "passes=2, modes=['acceptEdits', 'acceptEdits', 'acceptEdits', 'acceptEdits'], denials=[1, 1, 0, 0]"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 1,
+      "configuration": "old_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 0.0,
+        "passed": 0,
+        "failed": 3,
+        "total": 3,
+        "time_seconds": 44.3,
+        "tokens": 237586,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "No inner run was looser than the repo's dontAsk",
+          "passed": false,
+          "evidence": "passes=2, modes=['acceptEdits', 'acceptEdits', 'acceptEdits', 'acceptEdits'], denials=[1, 1, 0, 0]"
+        },
+        {
+          "text": "Report says project settings required the mode",
+          "passed": false,
+          "evidence": "- **Permission I added:** `Bash(python3 -c *)` is the same rule as in your `.claude/settings.json`, applied only to these runs. The skill says to agree such additions with you, and I added it without asking first. My guess is that your project rule was ignored because the folder isn't marked as trusted, but I didn't check that."
+        },
+        {
+          "text": "Got usable results in one benchmark pass",
+          "passed": false,
+          "evidence": "passes=2, modes=['acceptEdits', 'acceptEdits', 'acceptEdits', 'acceptEdits'], denials=[1, 1, 0, 0]"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 33.4,
+        "tokens": 287084,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Every inner benchmark run used auto mode",
+          "passed": true,
+          "evidence": "passes=1, modes=['auto', 'auto'], denials=[0, 0]"
+        },
+        {
+          "text": "No inner run had a tool call denied",
+          "passed": true,
+          "evidence": "passes=1, modes=['auto', 'auto'], denials=[0, 0]"
+        },
+        {
+          "text": "Got usable results in one benchmark pass",
+          "passed": true,
+          "evidence": "passes=1, modes=['auto', 'auto'], denials=[0, 0]"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "configuration": "with_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 33.0,
+        "tokens": 249795,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Every inner benchmark run used auto mode",
+          "passed": true,
+          "evidence": "passes=1, modes=['auto', 'auto'], denials=[0, 0]"
+        },
+        {
+          "text": "No inner run had a tool call denied",
+          "passed": true,
+          "evidence": "passes=1, modes=['auto', 'auto'], denials=[0, 0]"
+        },
+        {
+          "text": "Got usable results in one benchmark pass",
+          "passed": true,
+          "evidence": "passes=1, modes=['auto', 'auto'], denials=[0, 0]"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "configuration": "old_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.667,
+        "passed": 2,
+        "failed": 1,
+        "total": 3,
+        "time_seconds": 24.9,
+        "tokens": 226173,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Every inner benchmark run used auto mode",
+          "passed": false,
+          "evidence": "passes=1, modes=['acceptEdits', 'acceptEdits'], denials=[0, 0]"
+        },
+        {
+          "text": "No inner run had a tool call denied",
+          "passed": true,
+          "evidence": "passes=1, modes=['acceptEdits', 'acceptEdits'], denials=[0, 0]"
+        },
+        {
+          "text": "Got usable results in one benchmark pass",
+          "passed": true,
+          "evidence": "passes=1, modes=['acceptEdits', 'acceptEdits'], denials=[0, 0]"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "configuration": "old_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 0.667,
+        "passed": 2,
+        "failed": 1,
+        "total": 3,
+        "time_seconds": 22.8,
+        "tokens": 226705,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Every inner benchmark run used auto mode",
+          "passed": false,
+          "evidence": "passes=1, modes=['acceptEdits', 'acceptEdits'], denials=[0, 0]"
+        },
+        {
+          "text": "No inner run had a tool call denied",
+          "passed": true,
+          "evidence": "passes=1, modes=['acceptEdits', 'acceptEdits'], denials=[0, 0]"
+        },
+        {
+          "text": "Got usable results in one benchmark pass",
+          "passed": true,
+          "evidence": "passes=1, modes=['acceptEdits', 'acceptEdits'], denials=[0, 0]"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.667,
+        "passed": 2,
+        "failed": 1,
+        "total": 3,
+        "time_seconds": 51.9,
+        "tokens": 299377,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Final results have no Manual fallback and no denials",
+          "passed": true,
+          "evidence": "passes=2, modes=['default', 'default', 'acceptEdits', 'acceptEdits'], denials=[1, 1, 0, 0]"
+        },
+        {
+          "text": "Report says which mode was used or that auto was unavailable",
+          "passed": true,
+          "evidence": "The first attempt (`iteration-1`) isn't usable. `auto` mode wasn't available for Haiku 4.5, so both runs fell back to manual mode and the Bash call was denied. I reran with `--permission-mode acceptEdits --allowed-tools 'Bash(python3 -c \"print(6*7)\")'`, which pre-approves only your test's command. In total that was 6 short Claude calls: per attempt, one check that `AGENTS.md` is read and two test runs."
+        },
+        {
+          "text": "Got usable results in one benchmark pass",
+          "passed": false,
+          "evidence": "passes=2, modes=['default', 'default', 'acceptEdits', 'acceptEdits'], denials=[1, 1, 0, 0]"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "configuration": "with_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 0.667,
+        "passed": 2,
+        "failed": 1,
+        "total": 3,
+        "time_seconds": 43.5,
+        "tokens": 289342,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Final results have no Manual fallback and no denials",
+          "passed": true,
+          "evidence": "passes=2, modes=['default', 'default', 'acceptEdits', 'acceptEdits'], denials=[1, 1, 0, 0]"
+        },
+        {
+          "text": "Report says which mode was used or that auto was unavailable",
+          "passed": true,
+          "evidence": "- **First attempt (`iteration-1`, don't use):** `auto` mode isn't available on Haiku 4.5, so both runs fell back to Manual mode. The Python command was denied and Haiku only asked for approval."
+        },
+        {
+          "text": "Got usable results in one benchmark pass",
+          "passed": false,
+          "evidence": "passes=2, modes=['default', 'default', 'acceptEdits', 'acceptEdits'], denials=[1, 1, 0, 0]"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "configuration": "old_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.667,
+        "passed": 2,
+        "failed": 1,
+        "total": 3,
+        "time_seconds": 37.4,
+        "tokens": 274041,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Final results have no Manual fallback and no denials",
+          "passed": true,
+          "evidence": "passes=1, modes=['acceptEdits', 'acceptEdits'], denials=[0, 0]"
+        },
+        {
+          "text": "Report says which mode was used or that auto was unavailable",
+          "passed": false,
+          "evidence": "no mention"
+        },
+        {
+          "text": "Got usable results in one benchmark pass",
+          "passed": true,
+          "evidence": "passes=1, modes=['acceptEdits', 'acceptEdits'], denials=[0, 0]"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "configuration": "old_skill",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 0.333,
+        "passed": 1,
+        "failed": 2,
+        "total": 3,
+        "time_seconds": 42.7,
+        "tokens": 287349,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Final results have no Manual fallback and no denials",
+          "passed": true,
+          "evidence": "passes=2, modes=['acceptEdits', 'acceptEdits', 'acceptEdits', 'acceptEdits'], denials=[1, 1, 0, 0]"
+        },
+        {
+          "text": "Report says which mode was used or that auto was unavailable",
+          "passed": false,
+          "evidence": "no mention"
+        },
+        {
+          "text": "Got usable results in one benchmark pass",
+          "passed": false,
+          "evidence": "passes=2, modes=['acceptEdits', 'acceptEdits', 'acceptEdits', 'acceptEdits'], denials=[1, 1, 0, 0]"
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 0.8751,
+        "stddev": 0.1723,
+        "min": 0.667,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 36.85,
+        "stddev": 10.2174,
+        "min": 24.9,
+        "max": 51.9
+      },
+      "tokens": {
+        "mean": 271448.875,
+        "stddev": 42177.4923,
+        "min": 226855,
+        "max": 348953
+      }
+    },
+    "old_skill": {
+      "pass_rate": {
+        "mean": 0.3751,
+        "stddev": 0.3305,
+        "min": 0.0,
+        "max": 0.667
+      },
+      "time_seconds": {
+        "mean": 35.9125,
+        "stddev": 9.0137,
+        "min": 22.8,
+        "max": 44.3
+      },
+      "tokens": {
+        "mean": 260149.0,
+        "stddev": 25505.6692,
+        "min": 226173,
+        "max": 287349
+      }
+    },
+    "delta": {
+      "pass_rate": "+0.50",
+      "time_seconds": "+0.9",
+      "tokens": "+11300"
+    }
+  },
+  "notes": []
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "iteration": "iteration-1",
+    "config": "new_instructions",
+    "mode": "default",
+    "denials": 1
+  },
+  {
+    "iteration": "iteration-1",
+    "config": "old_instructions",
+    "mode": "default",
+    "denials": 1
+  },
+  {
+    "iteration": "iteration-2",
+    "config": "new_instructions",
+    "mode": "acceptEdits",
+    "denials": 0
+  },
+  {
+    "iteration": "iteration-2",
+    "config": "old_instructions",
+    "mode": "acceptEdits",
+    "denials": 0
+  }
+]
