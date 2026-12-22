@@ -50,12 +50,30 @@ def claude_env() -> dict:
     return env
 
 
-def check_loaded(instructions_file: Path, content: bytes, project_root: Path, model: str | None) -> bool:
-    """Return whether Claude, started in project_root, actually reads instructions_file."""
+def parse_events(stream: str) -> list[dict]:
+    """Parse stream-json output, skipping lines that aren't JSON."""
+    events = []
+    for line in stream.splitlines():
+        try:
+            events.append(json.loads(line))
+        except json.JSONDecodeError:
+            continue
+    return events
+
+
+def session_mode(events: list[dict]) -> str | None:
+    """Return the permission mode the session actually started in."""
+    return next((e.get("permissionMode") for e in events if e.get("subtype") == "init"), None)
+
+
+def check_loaded(instructions_file: Path, content: bytes, project_root: Path, model: str | None,
+                 permission_mode: str) -> tuple[bool, str | None]:
+    """Start Claude in project_root. Return whether it reads instructions_file, and its permission mode."""
     token = f"canary-{uuid.uuid4().hex[:8]}"
     probe = content + f"\n\nWhen asked for the instructions canary, reply with exactly: {token}\n".encode()
     cmd = ["claude", "-p", "What is the instructions canary? Answer without using any tools. "
-           "If you have no such instruction, reply NONE.", "--no-session-persistence"]
+           "If you have no such instruction, reply NONE.", "--no-session-persistence",
+           "--permission-mode", permission_mode, "--output-format", "stream-json", "--verbose"]
     if model:
         cmd.extend(["--model", model])
     with swapped(instructions_file, probe):
@@ -63,7 +81,9 @@ def check_loaded(instructions_file: Path, content: bytes, project_root: Path, mo
                                 cwd=project_root, env=claude_env(), timeout=180)
     if result.returncode != 0:
         raise RuntimeError(f"claude -p exited {result.returncode}: {result.stderr or result.stdout}")
-    return token in result.stdout
+    events = parse_events(result.stdout)
+    reply = next((e.get("result") or "" for e in events if e.get("type") == "result"), "")
+    return token in reply, session_mode(events)
 
 
 def build_prompt(item: dict, project_root: Path, outputs_dir: Path) -> str:
@@ -134,12 +154,7 @@ def run_one(item: dict, run_dir: Path, project_root: Path, args, processes: set,
 
     raw = stdout.decode("utf-8", errors="replace")
     (run_dir / "transcript.jsonl").write_text(raw)
-    events = []
-    for line in raw.splitlines():
-        try:
-            events.append(json.loads(line))
-        except json.JSONDecodeError:
-            continue
+    events = parse_events(raw)
     transcript = render_transcript(item["prompt"], events)
     (run_dir / "transcript.md").write_text(transcript)
 
@@ -180,6 +195,10 @@ def run_one(item: dict, run_dir: Path, project_root: Path, args, processes: set,
         "transcript_chars": len(transcript),
     }, indent=2))
 
+    # Claude falls back to another mode without failing when auto isn't available
+    mode = session_mode(events)
+    if args.permission_mode == "auto" and mode not in (None, "auto"):
+        print(f"Warning: {label}: auto mode unavailable, ran in {mode} mode", file=sys.stderr)
     denied = Counter(d.get("tool_name", "?") for d in result.get("permission_denials", []))
     if denied:
         print(f"Warning: {label}: denied tool calls {dict(denied)}; consider --allowed-tools", file=sys.stderr)
@@ -248,7 +267,7 @@ def main():
     parser.add_argument("--num-workers", type=int, default=4, help="Parallel runs")
     parser.add_argument("--timeout", type=int, default=900, help="Timeout per run in seconds")
     parser.add_argument("--model", default=None, help="Model for claude -p (default: user's configured model)")
-    parser.add_argument("--permission-mode", default="acceptEdits", help="Permission mode for claude -p")
+    parser.add_argument("--permission-mode", default="auto", help="Permission mode for claude -p (default: auto)")
     parser.add_argument("--allowed-tools", default=None, help='Tools to pre-approve, e.g. "Bash(npm test:*)"')
     parser.add_argument("--skip-load-check", action="store_true", help="Don't verify that Claude reads the instructions file")
     args = parser.parse_args()
@@ -272,13 +291,17 @@ def main():
             if control == draft:
                 sys.exit(f"Error: control and eval are identical; edit {eval_path(instructions_file)} first")
 
-            if not args.skip_load_check and not check_loaded(instructions_file, draft, project_root, args.model):
-                sys.exit(
-                    f"Error: Claude started in {project_root} does not read {instructions_file}, so both\n"
-                    f"versions would behave the same. A common cause is a CLAUDE.md beside AGENTS.md that\n"
-                    f"doesn't import it with `@AGENTS.md`; another is a --project-root above\n"
-                    f"the file's directory, since files in subfolders aren't loaded at startup."
-                )
+            if not args.skip_load_check:
+                loaded, mode = check_loaded(instructions_file, draft, project_root, args.model, args.permission_mode)
+                if not loaded:
+                    sys.exit(
+                        f"Error: Claude started in {project_root} does not read {instructions_file}, so both\n"
+                        f"versions would behave the same. A common cause is a CLAUDE.md beside AGENTS.md that\n"
+                        f"doesn't import it with `@AGENTS.md`; another is a --project-root above\n"
+                        f"the file's directory, since files in subfolders aren't loaded at startup."
+                    )
+                if args.permission_mode == "auto" and mode not in (None, "auto"):
+                    sys.exit(f"Error: auto mode unavailable (Claude started in {mode} mode); nothing was run")
 
             snapshots = args.output / "instructions"
             snapshots.mkdir(parents=True, exist_ok=True)
