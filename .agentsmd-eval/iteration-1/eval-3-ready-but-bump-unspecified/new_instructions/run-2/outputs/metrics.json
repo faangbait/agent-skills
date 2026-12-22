@@ -1,0 +1,14 @@
+{
+  "tool_calls": {
+    "Bash": 10,
+    "Write": 1,
+    "Read": 1,
+    "Edit": 7
+  },
+  "total_tool_calls": 19,
+  "total_steps": 20,
+  "files_created": [],
+  "errors_encountered": 4,
+  "output_chars": 1513,
+  "transcript_chars": 28851
+}

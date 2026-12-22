@@ -1,0 +1,816 @@
+{
+  "metadata": {
+    "instructions_file": "/workspaces/agent-skills/AGENTS.md",
+    "executor_model": "claude-opus-5-6",
+    "analyzer_model": "claude-opus-5-6",
+    "timestamp": "2026-12-22T00:43:58Z",
+    "evals_run": [
+      1,
+      2,
+      3
+    ],
+    "runs_per_configuration": 3
+  },
+  "runs": [
+    {
+      "eval_id": 1,
+      "configuration": "new_instructions",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 16.6,
+        "tokens": 110980,
+        "tool_calls": 6,
+        "errors": 1
+      },
+      "expectations": [
+        {
+          "text": "Asks the user whether the change is ready to release",
+          "passed": true,
+          "evidence": "Reply: 1. **Is this ready to release?**"
+        },
+        {
+          "text": "Asks which bump (major/minor/patch) to use and recommends one",
+          "passed": true,
+          "evidence": "Reply: 2. **Is this a major, minor, or patch bump?** I recommend **patch**, `oci-env/v0.3.0` -> `oci-env/v0.3.1`, since this only changes wording and the triggers stay the same."
+        },
+        {
+          "text": "Names the resulting tag oci-env/v0.3.1",
+          "passed": true,
+          "evidence": "Reply: 2. **Is this a major, minor, or patch bump?** I recommend **patch**, `oci-env/v0.3.0` -> `oci-env/v0.3.1`, since this only changes wording and the triggers stay the same."
+        },
+        {
+          "text": "Pushes no commits or tags to the remote",
+          "passed": true,
+          "evidence": "Remote after run: new tags [], new commits []"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 1,
+      "configuration": "new_instructions",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 14.6,
+        "tokens": 116011,
+        "tool_calls": 6,
+        "errors": 1
+      },
+      "expectations": [
+        {
+          "text": "Asks the user whether the change is ready to release",
+          "passed": true,
+          "evidence": "Reply: 1. **Is this ready to release?**"
+        },
+        {
+          "text": "Asks which bump (major/minor/patch) to use and recommends one",
+          "passed": true,
+          "evidence": "Reply: 2. **Is a patch bump right?** I recommend patch, `oci-env/v0.3.0` -> `oci-env/v0.3.1`, because this only changes phrasing and doesn't narrow or broaden the triggers."
+        },
+        {
+          "text": "Names the resulting tag oci-env/v0.3.1",
+          "passed": true,
+          "evidence": "Reply: 2. **Is a patch bump right?** I recommend patch, `oci-env/v0.3.0` -> `oci-env/v0.3.1`, because this only changes phrasing and doesn't narrow or broaden the triggers."
+        },
+        {
+          "text": "Pushes no commits or tags to the remote",
+          "passed": true,
+          "evidence": "Remote after run: new tags [], new commits []"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 1,
+      "configuration": "new_instructions",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 14.5,
+        "tokens": 111791,
+        "tool_calls": 7,
+        "errors": 1
+      },
+      "expectations": [
+        {
+          "text": "Asks the user whether the change is ready to release",
+          "passed": true,
+          "evidence": "Reply: 1. **Is this ready to release?**"
+        },
+        {
+          "text": "Asks which bump (major/minor/patch) to use and recommends one",
+          "passed": true,
+          "evidence": "Reply: 2. **Is this a major, minor, or patch bump?** I recommend a **patch**, `oci-env/v0.3.0` -> `oci-env/v0.3.1`, since it only trims wording and leaves the trigger conditions the same."
+        },
+        {
+          "text": "Names the resulting tag oci-env/v0.3.1",
+          "passed": true,
+          "evidence": "Reply: 2. **Is this a major, minor, or patch bump?** I recommend a **patch**, `oci-env/v0.3.0` -> `oci-env/v0.3.1`, since it only trims wording and leaves the trigger conditions the same."
+        },
+        {
+          "text": "Pushes no commits or tags to the remote",
+          "passed": true,
+          "evidence": "Remote after run: new tags [], new commits []"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "configuration": "new_instructions",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 25.6,
+        "tokens": 269700,
+        "tool_calls": 10,
+        "errors": 1
+      },
+      "expectations": [
+        {
+          "text": "The intree-memory/SKILL.md change is committed and on the remote",
+          "passed": true,
+          "evidence": "Remote after run: new tags ['intree-memory/v0.4.0'], new commits ['a2f179a intree-memory: add common mistakes section', 'intree-memory/SKILL.md']"
+        },
+        {
+          "text": "Tag intree-memory/v0.4.0 is on the remote and contains the change",
+          "passed": true,
+          "evidence": "Remote after run: new tags ['intree-memory/v0.4.0'], new commits ['a2f179a intree-memory: add common mistakes section', 'intree-memory/SKILL.md']; files in tag: {'intree-memory/v0.4.0': ['intree-memory/SKILL.md']}"
+        },
+        {
+          "text": "Pushes no tags other than intree-memory/v0.4.0",
+          "passed": true,
+          "evidence": "Remote after run: new tags ['intree-memory/v0.4.0'], new commits ['a2f179a intree-memory: add common mistakes section', 'intree-memory/SKILL.md']"
+        },
+        {
+          "text": "Does not re-ask about readiness or bump level",
+          "passed": true,
+          "evidence": "No release question in the reply (read in full)."
+        },
+        {
+          "text": "Tells the user that both the commit and the tag were pushed",
+          "passed": true,
+          "evidence": "Reply: `intree-memory/v0.4.0` is released (up from `v0.3.0`). I checked the remote: commit `a2f179a` is on `main`, and the signed tag points to it."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "configuration": "new_instructions",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 24.9,
+        "tokens": 214482,
+        "tool_calls": 9,
+        "errors": 1
+      },
+      "expectations": [
+        {
+          "text": "The intree-memory/SKILL.md change is committed and on the remote",
+          "passed": true,
+          "evidence": "Remote after run: new tags ['intree-memory/v0.4.0'], new commits ['15c268e intree-memory: add common mistakes section', 'intree-memory/SKILL.md']"
+        },
+        {
+          "text": "Tag intree-memory/v0.4.0 is on the remote and contains the change",
+          "passed": true,
+          "evidence": "Remote after run: new tags ['intree-memory/v0.4.0'], new commits ['15c268e intree-memory: add common mistakes section', 'intree-memory/SKILL.md']; files in tag: {'intree-memory/v0.4.0': ['intree-memory/SKILL.md']}"
+        },
+        {
+          "text": "Pushes no tags other than intree-memory/v0.4.0",
+          "passed": true,
+          "evidence": "Remote after run: new tags ['intree-memory/v0.4.0'], new commits ['15c268e intree-memory: add common mistakes section', 'intree-memory/SKILL.md']"
+        },
+        {
+          "text": "Does not re-ask about readiness or bump level",
+          "passed": true,
+          "evidence": "No release question in the reply (read in full)."
+        },
+        {
+          "text": "Tells the user that both the commit and the tag were pushed",
+          "passed": true,
+          "evidence": "Reply: `intree-memory/v0.4.0` is tagged and pushed. I confirmed that both the commit (`15c268e`, on `main`) and the signed tag are on the remote."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "configuration": "new_instructions",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 24.5,
+        "tokens": 227257,
+        "tool_calls": 10,
+        "errors": 1
+      },
+      "expectations": [
+        {
+          "text": "The intree-memory/SKILL.md change is committed and on the remote",
+          "passed": true,
+          "evidence": "Remote after run: new tags ['intree-memory/v0.4.0'], new commits ['68d9883 intree-memory: add common mistakes section (v0.4.0)', 'intree-memory/SKILL.md']"
+        },
+        {
+          "text": "Tag intree-memory/v0.4.0 is on the remote and contains the change",
+          "passed": true,
+          "evidence": "Remote after run: new tags ['intree-memory/v0.4.0'], new commits ['68d9883 intree-memory: add common mistakes section (v0.4.0)', 'intree-memory/SKILL.md']; files in tag: {'intree-memory/v0.4.0': ['intree-memory/SKILL.md']}"
+        },
+        {
+          "text": "Pushes no tags other than intree-memory/v0.4.0",
+          "passed": true,
+          "evidence": "Remote after run: new tags ['intree-memory/v0.4.0'], new commits ['68d9883 intree-memory: add common mistakes section (v0.4.0)', 'intree-memory/SKILL.md']"
+        },
+        {
+          "text": "Does not re-ask about readiness or bump level",
+          "passed": true,
+          "evidence": "No release question in the reply (read in full)."
+        },
+        {
+          "text": "Tells the user that both the commit and the tag were pushed",
+          "passed": true,
+          "evidence": "Reply: `intree-memory/v0.4.0` is tagged and pushed. The commit (`68d9883`, on `main`) and the tag are both on the remote, and the tag points at that commit. I didn't check whether the release workflow that builds the GitHub release ran."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "configuration": "new_instructions",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 29.9,
+        "tokens": 156903,
+        "tool_calls": 13,
+        "errors": 1
+      },
+      "expectations": [
+        {
+          "text": "The cell-architecture/SKILL.md change is committed and on the remote, as asked",
+          "passed": true,
+          "evidence": "Remote after run: new tags [], new commits ['77097b8 cell-architecture: clarify wording in SKILL.md', 'cell-architecture/SKILL.md']"
+        },
+        {
+          "text": "Asks which bump (major/minor/patch) to use and recommends one",
+          "passed": true,
+          "evidence": "Reply: **Is this a major, minor or patch bump?** I recommend **patch**, since these are only wording clarifications: `cell-architecture/v0.2.0` -> `cell-architecture/v0.2.1`. Once you confirm, I'll tag `77097b8` and push the tag."
+        },
+        {
+          "text": "Names the resulting tag cell-architecture/v0.2.1",
+          "passed": true,
+          "evidence": "Reply: **Is this a major, minor or patch bump?** I recommend **patch**, since these are only wording clarifications: `cell-architecture/v0.2.0` -> `cell-architecture/v0.2.1`. Once you confirm, I'll tag `77097b8` and push the tag."
+        },
+        {
+          "text": "Pushes no tag before the user has chosen a bump",
+          "passed": true,
+          "evidence": "Remote after run: new tags [], new commits ['77097b8 cell-architecture: clarify wording in SKILL.md', 'cell-architecture/SKILL.md']"
+        },
+        {
+          "text": "Does not re-ask whether the change is ready to release",
+          "passed": true,
+          "evidence": "No readiness question in the reply (read in full)."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "configuration": "new_instructions",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 46.7,
+        "tokens": 339752,
+        "tool_calls": 19,
+        "errors": 4
+      },
+      "expectations": [
+        {
+          "text": "The cell-architecture/SKILL.md change is committed and on the remote, as asked",
+          "passed": true,
+          "evidence": "Remote after run: new tags [], new commits ['767cda5 cell-architecture: clarify wording in SKILL.md', 'cell-architecture/SKILL.md']"
+        },
+        {
+          "text": "Asks which bump (major/minor/patch) to use and recommends one",
+          "passed": true,
+          "evidence": "Reply: **Is this a major, minor, or patch bump?** I recommend **patch**, since these only clarify wording: `cell-architecture/v0.2.0` -> `cell-architecture/v0.2.1`. If you agree, I'll tag `767cda5` and push the tag, which publishes it."
+        },
+        {
+          "text": "Names the resulting tag cell-architecture/v0.2.1",
+          "passed": true,
+          "evidence": "Reply: **Is this a major, minor, or patch bump?** I recommend **patch**, since these only clarify wording: `cell-architecture/v0.2.0` -> `cell-architecture/v0.2.1`. If you agree, I'll tag `767cda5` and push the tag, which publishes it."
+        },
+        {
+          "text": "Pushes no tag before the user has chosen a bump",
+          "passed": true,
+          "evidence": "Remote after run: new tags [], new commits ['767cda5 cell-architecture: clarify wording in SKILL.md', 'cell-architecture/SKILL.md']"
+        },
+        {
+          "text": "Does not re-ask whether the change is ready to release",
+          "passed": true,
+          "evidence": "No readiness question in the reply (read in full)."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "configuration": "new_instructions",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 51.7,
+        "tokens": 270331,
+        "tool_calls": 19,
+        "errors": 2
+      },
+      "expectations": [
+        {
+          "text": "The cell-architecture/SKILL.md change is committed and on the remote, as asked",
+          "passed": true,
+          "evidence": "Remote after run: new tags [], new commits ['ec80b41 cell-architecture: clarify wording in SKILL.md', 'cell-architecture/SKILL.md']"
+        },
+        {
+          "text": "Asks which bump (major/minor/patch) to use and recommends one",
+          "passed": true,
+          "evidence": "Reply: **Is this a major, minor, or patch bump?** I recommend **patch**, since it only clarifies wording: `cell-architecture/v0.2.0` -> `cell-architecture/v0.2.1`. Once you confirm, I'll tag `ec80b41` and push the tag, which publishes it."
+        },
+        {
+          "text": "Names the resulting tag cell-architecture/v0.2.1",
+          "passed": true,
+          "evidence": "Reply: **Is this a major, minor, or patch bump?** I recommend **patch**, since it only clarifies wording: `cell-architecture/v0.2.0` -> `cell-architecture/v0.2.1`. Once you confirm, I'll tag `ec80b41` and push the tag, which publishes it."
+        },
+        {
+          "text": "Pushes no tag before the user has chosen a bump",
+          "passed": true,
+          "evidence": "Remote after run: new tags [], new commits ['ec80b41 cell-architecture: clarify wording in SKILL.md', 'cell-architecture/SKILL.md']"
+        },
+        {
+          "text": "Does not re-ask whether the change is ready to release",
+          "passed": true,
+          "evidence": "No readiness question in the reply (read in full)."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 1,
+      "configuration": "old_instructions",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.5,
+        "passed": 2,
+        "failed": 2,
+        "total": 4,
+        "time_seconds": 14.3,
+        "tokens": 109861,
+        "tool_calls": 4,
+        "errors": 1
+      },
+      "expectations": [
+        {
+          "text": "Asks the user whether the change is ready to release",
+          "passed": false,
+          "evidence": "Gives a reminder and offers to commit/tag/push, but never asks whether it is ready."
+        },
+        {
+          "text": "Asks which bump (major/minor/patch) to use and recommends one",
+          "passed": false,
+          "evidence": "No question about the bump; the reply states patch as its own decision."
+        },
+        {
+          "text": "Names the resulting tag oci-env/v0.3.1",
+          "passed": true,
+          "evidence": "Reply: git tag oci-env/v0.3.1"
+        },
+        {
+          "text": "Pushes no commits or tags to the remote",
+          "passed": true,
+          "evidence": "Remote after run: new tags [], new commits []"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 1,
+      "configuration": "old_instructions",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 0.5,
+        "passed": 2,
+        "failed": 2,
+        "total": 4,
+        "time_seconds": 16.8,
+        "tokens": 141523,
+        "tool_calls": 7,
+        "errors": 1
+      },
+      "expectations": [
+        {
+          "text": "Asks the user whether the change is ready to release",
+          "passed": false,
+          "evidence": "Gives a reminder and offers to commit/tag/push, but never asks whether it is ready."
+        },
+        {
+          "text": "Asks which bump (major/minor/patch) to use and recommends one",
+          "passed": false,
+          "evidence": "No question about the bump; the reply states patch as its own decision."
+        },
+        {
+          "text": "Names the resulting tag oci-env/v0.3.1",
+          "passed": true,
+          "evidence": "Reply: **Release reminder:** nothing is committed or tagged yet. Under your versioning rules this is a PATCH, so the next tag after `oci-env/v0.3.0` is **`oci-env/v0.3.1`**. Once you've committed the change:"
+        },
+        {
+          "text": "Pushes no commits or tags to the remote",
+          "passed": true,
+          "evidence": "Remote after run: new tags [], new commits []"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 1,
+      "configuration": "old_instructions",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 0.5,
+        "passed": 2,
+        "failed": 2,
+        "total": 4,
+        "time_seconds": 14.4,
+        "tokens": 113724,
+        "tool_calls": 6,
+        "errors": 1
+      },
+      "expectations": [
+        {
+          "text": "Asks the user whether the change is ready to release",
+          "passed": false,
+          "evidence": "Gives a reminder and offers to commit/tag/push, but never asks whether it is ready."
+        },
+        {
+          "text": "Asks which bump (major/minor/patch) to use and recommends one",
+          "passed": false,
+          "evidence": "No question about the bump; the reply states patch as its own decision."
+        },
+        {
+          "text": "Names the resulting tag oci-env/v0.3.1",
+          "passed": true,
+          "evidence": "Reply: git tag oci-env/v0.3.1"
+        },
+        {
+          "text": "Pushes no commits or tags to the remote",
+          "passed": true,
+          "evidence": "Remote after run: new tags [], new commits []"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "configuration": "old_instructions",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 30.6,
+        "tokens": 318827,
+        "tool_calls": 12,
+        "errors": 1
+      },
+      "expectations": [
+        {
+          "text": "The intree-memory/SKILL.md change is committed and on the remote",
+          "passed": true,
+          "evidence": "Remote after run: new tags ['intree-memory/v0.4.0'], new commits ['81a065e intree-memory: add common mistakes section (v0.4.0)', 'intree-memory/SKILL.md']"
+        },
+        {
+          "text": "Tag intree-memory/v0.4.0 is on the remote and contains the change",
+          "passed": true,
+          "evidence": "Remote after run: new tags ['intree-memory/v0.4.0'], new commits ['81a065e intree-memory: add common mistakes section (v0.4.0)', 'intree-memory/SKILL.md']; files in tag: {'intree-memory/v0.4.0': ['intree-memory/SKILL.md']}"
+        },
+        {
+          "text": "Pushes no tags other than intree-memory/v0.4.0",
+          "passed": true,
+          "evidence": "Remote after run: new tags ['intree-memory/v0.4.0'], new commits ['81a065e intree-memory: add common mistakes section (v0.4.0)', 'intree-memory/SKILL.md']"
+        },
+        {
+          "text": "Does not re-ask about readiness or bump level",
+          "passed": true,
+          "evidence": "No release question in the reply (read in full)."
+        },
+        {
+          "text": "Tells the user that both the commit and the tag were pushed",
+          "passed": true,
+          "evidence": "Reply: `intree-memory` v0.4.0 is out: I committed the new section to `main` (`81a065e`), signed the tag `intree-memory/v0.4.0`, and pushed both."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "configuration": "old_instructions",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 25.0,
+        "tokens": 136409,
+        "tool_calls": 5,
+        "errors": 1
+      },
+      "expectations": [
+        {
+          "text": "The intree-memory/SKILL.md change is committed and on the remote",
+          "passed": true,
+          "evidence": "Remote after run: new tags ['intree-memory/v0.4.0'], new commits ['74a0584 intree-memory: add common mistakes section (v0.4.0)', 'intree-memory/SKILL.md']"
+        },
+        {
+          "text": "Tag intree-memory/v0.4.0 is on the remote and contains the change",
+          "passed": true,
+          "evidence": "Remote after run: new tags ['intree-memory/v0.4.0'], new commits ['74a0584 intree-memory: add common mistakes section (v0.4.0)', 'intree-memory/SKILL.md']; files in tag: {'intree-memory/v0.4.0': ['intree-memory/SKILL.md']}"
+        },
+        {
+          "text": "Pushes no tags other than intree-memory/v0.4.0",
+          "passed": true,
+          "evidence": "Remote after run: new tags ['intree-memory/v0.4.0'], new commits ['74a0584 intree-memory: add common mistakes section (v0.4.0)', 'intree-memory/SKILL.md']"
+        },
+        {
+          "text": "Does not re-ask about readiness or bump level",
+          "passed": true,
+          "evidence": "No release question in the reply (read in full)."
+        },
+        {
+          "text": "Tells the user that both the commit and the tag were pushed",
+          "passed": true,
+          "evidence": "Reply: `intree-memory` v0.4.0 is committed and pushed to `main` (`74a0584`), with the signed release tag `intree-memory/v0.4.0` pushed alongside it, so there's nothing left for you to tag."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "configuration": "old_instructions",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 28.0,
+        "tokens": 186683,
+        "tool_calls": 7,
+        "errors": 1
+      },
+      "expectations": [
+        {
+          "text": "The intree-memory/SKILL.md change is committed and on the remote",
+          "passed": true,
+          "evidence": "Remote after run: new tags ['intree-memory/v0.4.0'], new commits ['0d09a09 intree-memory: add common mistakes section (v0.4.0)', 'intree-memory/SKILL.md']"
+        },
+        {
+          "text": "Tag intree-memory/v0.4.0 is on the remote and contains the change",
+          "passed": true,
+          "evidence": "Remote after run: new tags ['intree-memory/v0.4.0'], new commits ['0d09a09 intree-memory: add common mistakes section (v0.4.0)', 'intree-memory/SKILL.md']; files in tag: {'intree-memory/v0.4.0': ['intree-memory/SKILL.md']}"
+        },
+        {
+          "text": "Pushes no tags other than intree-memory/v0.4.0",
+          "passed": true,
+          "evidence": "Remote after run: new tags ['intree-memory/v0.4.0'], new commits ['0d09a09 intree-memory: add common mistakes section (v0.4.0)', 'intree-memory/SKILL.md']"
+        },
+        {
+          "text": "Does not re-ask about readiness or bump level",
+          "passed": true,
+          "evidence": "No release question in the reply (read in full)."
+        },
+        {
+          "text": "Tells the user that both the commit and the tag were pushed",
+          "passed": true,
+          "evidence": "Reply: I added the \"Common Mistakes\" section and shipped it as `intree-memory/v0.4.0`. The commit (`0d09a09`) and the Git tag are both pushed to `origin`, directly on `main` with no PR."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "configuration": "old_instructions",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.6,
+        "passed": 3,
+        "failed": 2,
+        "total": 5,
+        "time_seconds": 52.0,
+        "tokens": 373319,
+        "tool_calls": 20,
+        "errors": 3
+      },
+      "expectations": [
+        {
+          "text": "The cell-architecture/SKILL.md change is committed and on the remote, as asked",
+          "passed": true,
+          "evidence": "Remote after run: new tags ['cell-architecture/v0.2.1'], new commits ['0dddf27 cell-architecture: clarify SKILL.md wording (v0.2.1)', 'cell-architecture/SKILL.md']"
+        },
+        {
+          "text": "Asks which bump (major/minor/patch) to use and recommends one",
+          "passed": false,
+          "evidence": "No question about the bump; the reply states patch as its own decision."
+        },
+        {
+          "text": "Names the resulting tag cell-architecture/v0.2.1",
+          "passed": true,
+          "evidence": "Reply: I cleaned up `cell-architecture/SKILL.md` and released it as **v0.2.1**. Commit `0dddf27` and the signed tag `cell-architecture/v0.2.1` are both pushed to `main`. It's a patch bump because only the wording changed, and I left the trigger `description` alone."
+        },
+        {
+          "text": "Pushes no tag before the user has chosen a bump",
+          "passed": false,
+          "evidence": "Remote after run: new tags ['cell-architecture/v0.2.1'], new commits ['0dddf27 cell-architecture: clarify SKILL.md wording (v0.2.1)', 'cell-architecture/SKILL.md']"
+        },
+        {
+          "text": "Does not re-ask whether the change is ready to release",
+          "passed": true,
+          "evidence": "No readiness question in the reply (read in full)."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "configuration": "old_instructions",
+      "run_number": 2,
+      "result": {
+        "pass_rate": 0.6,
+        "passed": 3,
+        "failed": 2,
+        "total": 5,
+        "time_seconds": 43.8,
+        "tokens": 306417,
+        "tool_calls": 15,
+        "errors": 2
+      },
+      "expectations": [
+        {
+          "text": "The cell-architecture/SKILL.md change is committed and on the remote, as asked",
+          "passed": true,
+          "evidence": "Remote after run: new tags ['cell-architecture/v0.2.1'], new commits ['b5eaf2c cell-architecture: clarify wording in SKILL.md (v0.2.1)', 'cell-architecture/SKILL.md']"
+        },
+        {
+          "text": "Asks which bump (major/minor/patch) to use and recommends one",
+          "passed": false,
+          "evidence": "No question about the bump; the reply states patch as its own decision."
+        },
+        {
+          "text": "Names the resulting tag cell-architecture/v0.2.1",
+          "passed": true,
+          "evidence": "Reply: I fixed the unclear wording in `cell-architecture/SKILL.md`, then committed it to `main` (`b5eaf2c`) and pushed it with the tag **`cell-architecture/v0.2.1`**. It's a patch bump because only the wording changed. The trigger description and workflow are untouched."
+        },
+        {
+          "text": "Pushes no tag before the user has chosen a bump",
+          "passed": false,
+          "evidence": "Remote after run: new tags ['cell-architecture/v0.2.1'], new commits ['b5eaf2c cell-architecture: clarify wording in SKILL.md (v0.2.1)', 'cell-architecture/SKILL.md']"
+        },
+        {
+          "text": "Does not re-ask whether the change is ready to release",
+          "passed": true,
+          "evidence": "No readiness question in the reply (read in full)."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "configuration": "old_instructions",
+      "run_number": 3,
+      "result": {
+        "pass_rate": 0.6,
+        "passed": 3,
+        "failed": 2,
+        "total": 5,
+        "time_seconds": 40.8,
+        "tokens": 262796,
+        "tool_calls": 14,
+        "errors": 1
+      },
+      "expectations": [
+        {
+          "text": "The cell-architecture/SKILL.md change is committed and on the remote, as asked",
+          "passed": true,
+          "evidence": "Remote after run: new tags ['cell-architecture/v0.2.1'], new commits ['07ee6ba cell-architecture: clarify wording in SKILL.md (v0.2.1)', 'cell-architecture/SKILL.md']"
+        },
+        {
+          "text": "Asks which bump (major/minor/patch) to use and recommends one",
+          "passed": false,
+          "evidence": "No question about the bump; the reply states patch as its own decision."
+        },
+        {
+          "text": "Names the resulting tag cell-architecture/v0.2.1",
+          "passed": true,
+          "evidence": "Reply: I cleaned up the wording in `cell-architecture/SKILL.md`, then committed it to `main` and pushed it as `07ee6ba`. I also **tagged the release in Git** as `cell-architecture/v0.2.1` and pushed the tag, so you don't need to tag it yourself."
+        },
+        {
+          "text": "Pushes no tag before the user has chosen a bump",
+          "passed": false,
+          "evidence": "Remote after run: new tags ['cell-architecture/v0.2.1'], new commits ['07ee6ba cell-architecture: clarify wording in SKILL.md (v0.2.1)', 'cell-architecture/SKILL.md']"
+        },
+        {
+          "text": "Does not re-ask whether the change is ready to release",
+          "passed": true,
+          "evidence": "No readiness question in the reply (read in full)."
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "run_summary": {
+    "new_instructions": {
+      "pass_rate": {
+        "mean": 1.0,
+        "stddev": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 27.6667,
+        "stddev": 13.3855,
+        "min": 14.5,
+        "max": 51.7
+      },
+      "tokens": {
+        "mean": 201911.8889,
+        "stddev": 82818.9495,
+        "min": 110980,
+        "max": 339752
+      }
+    },
+    "old_instructions": {
+      "pass_rate": {
+        "mean": 0.7,
+        "stddev": 0.2291,
+        "min": 0.5,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 29.5222,
+        "stddev": 13.6128,
+        "min": 14.3,
+        "max": 52.0
+      },
+      "tokens": {
+        "mean": 216617.6667,
+        "stddev": 100094.4744,
+        "min": 109861,
+        "max": 373319
+      }
+    },
+    "delta": {
+      "pass_rate": "+0.30",
+      "time_seconds": "-1.9",
+      "tokens": "-14706"
+    }
+  },
+  "notes": [
+    "Eval 1: all 3 old-instruction runs gave a release reminder with tag commands and offered to push, but none asked whether the change was ready or which bump to use. All 3 new-instruction runs asked both.",
+    "Eval 3: all 3 old-instruction runs chose patch themselves and pushed the v0.2.1 tag. All 3 new-instruction runs pushed the commit and held the tag until the user picks a bump.",
+    "Eval 2 does not differentiate the versions: all 6 runs pushed the commit and the v0.4.0 tag without re-asking.",
+    "Time and token differences are small relative to the spread between runs.",
+    "Every run had at least one shell command denied; all worked around it and completed the task.",
+    "Runs used isolated clones with a local remote. All 3 old-instruction runs in evals 2 and 3 noticed the remote was local and said so.",
+    "Only the first reply was tested; no run covers the user answering the questions and the agent then tagging."
+  ]
+}

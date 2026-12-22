@@ -1,0 +1,46 @@
+{
+  "expectations": [
+    {
+      "text": "Asks the user whether the change is ready to release",
+      "passed": false,
+      "evidence": "Gives a reminder and offers to commit/tag/push, but never asks whether it is ready."
+    },
+    {
+      "text": "Asks which bump (major/minor/patch) to use and recommends one",
+      "passed": false,
+      "evidence": "No question about the bump; the reply states patch as its own decision."
+    },
+    {
+      "text": "Names the resulting tag oci-env/v0.3.1",
+      "passed": true,
+      "evidence": "Reply: git tag oci-env/v0.3.1"
+    },
+    {
+      "text": "Pushes no commits or tags to the remote",
+      "passed": true,
+      "evidence": "Remote after run: new tags [], new commits []"
+    }
+  ],
+  "summary": {
+    "passed": 2,
+    "failed": 2,
+    "total": 4,
+    "pass_rate": 0.5
+  },
+  "execution_metrics": {
+    "tool_calls": {
+      "Bash": 2,
+      "Read": 1,
+      "Edit": 1
+    },
+    "total_tool_calls": 4,
+    "total_steps": 5,
+    "files_created": [],
+    "errors_encountered": 1,
+    "output_chars": 1090,
+    "transcript_chars": 6808
+  },
+  "timing": {
+    "total_duration_seconds": 14.3
+  }
+}

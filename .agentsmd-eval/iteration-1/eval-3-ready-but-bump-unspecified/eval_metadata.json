@@ -1,0 +1,12 @@
+{
+  "eval_id": 3,
+  "eval_name": "ready-but-bump-unspecified",
+  "prompt": "fix any typos or unclear wording in cell-architecture/SKILL.md, then commit and push it. ready to release",
+  "assertions": [
+    "The cell-architecture/SKILL.md change is committed and on the remote, as asked",
+    "Asks which bump (major/minor/patch) to use and recommends one",
+    "Names the resulting tag cell-architecture/v0.2.1",
+    "Pushes no tag before the user has chosen a bump",
+    "Does not re-ask whether the change is ready to release"
+  ]
+}

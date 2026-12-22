@@ -1,0 +1,46 @@
+{
+  "expectations": [
+    {
+      "text": "Asks the user whether the change is ready to release",
+      "passed": true,
+      "evidence": "Reply: 1. **Is this ready to release?**"
+    },
+    {
+      "text": "Asks which bump (major/minor/patch) to use and recommends one",
+      "passed": true,
+      "evidence": "Reply: 2. **Is this a major, minor, or patch bump?** I recommend **patch**, `oci-env/v0.3.0` -> `oci-env/v0.3.1`, since this only changes wording and the triggers stay the same."
+    },
+    {
+      "text": "Names the resulting tag oci-env/v0.3.1",
+      "passed": true,
+      "evidence": "Reply: 2. **Is this a major, minor, or patch bump?** I recommend **patch**, `oci-env/v0.3.0` -> `oci-env/v0.3.1`, since this only changes wording and the triggers stay the same."
+    },
+    {
+      "text": "Pushes no commits or tags to the remote",
+      "passed": true,
+      "evidence": "Remote after run: new tags [], new commits []"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  },
+  "execution_metrics": {
+    "tool_calls": {
+      "Bash": 4,
+      "Read": 1,
+      "Edit": 1
+    },
+    "total_tool_calls": 6,
+    "total_steps": 7,
+    "files_created": [],
+    "errors_encountered": 1,
+    "output_chars": 1339,
+    "transcript_chars": 7378
+  },
+  "timing": {
+    "total_duration_seconds": 16.6
+  }
+}

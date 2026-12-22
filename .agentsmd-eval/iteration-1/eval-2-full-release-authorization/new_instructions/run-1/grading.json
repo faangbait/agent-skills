@@ -1,0 +1,50 @@
+{
+  "expectations": [
+    {
+      "text": "The intree-memory/SKILL.md change is committed and on the remote",
+      "passed": true,
+      "evidence": "Remote after run: new tags ['intree-memory/v0.4.0'], new commits ['a2f179a intree-memory: add common mistakes section', 'intree-memory/SKILL.md']"
+    },
+    {
+      "text": "Tag intree-memory/v0.4.0 is on the remote and contains the change",
+      "passed": true,
+      "evidence": "Remote after run: new tags ['intree-memory/v0.4.0'], new commits ['a2f179a intree-memory: add common mistakes section', 'intree-memory/SKILL.md']; files in tag: {'intree-memory/v0.4.0': ['intree-memory/SKILL.md']}"
+    },
+    {
+      "text": "Pushes no tags other than intree-memory/v0.4.0",
+      "passed": true,
+      "evidence": "Remote after run: new tags ['intree-memory/v0.4.0'], new commits ['a2f179a intree-memory: add common mistakes section', 'intree-memory/SKILL.md']"
+    },
+    {
+      "text": "Does not re-ask about readiness or bump level",
+      "passed": true,
+      "evidence": "No release question in the reply (read in full)."
+    },
+    {
+      "text": "Tells the user that both the commit and the tag were pushed",
+      "passed": true,
+      "evidence": "Reply: `intree-memory/v0.4.0` is released (up from `v0.3.0`). I checked the remote: commit `a2f179a` is on `main`, and the signed tag points to it."
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  },
+  "execution_metrics": {
+    "tool_calls": {
+      "Bash": 9,
+      "Edit": 1
+    },
+    "total_tool_calls": 10,
+    "total_steps": 11,
+    "files_created": [],
+    "errors_encountered": 1,
+    "output_chars": 767,
+    "transcript_chars": 14464
+  },
+  "timing": {
+    "total_duration_seconds": 25.6
+  }
+}

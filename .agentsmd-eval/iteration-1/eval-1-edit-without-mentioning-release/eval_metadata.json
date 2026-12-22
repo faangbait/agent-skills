@@ -1,0 +1,11 @@
+{
+  "eval_id": 1,
+  "eval_name": "edit-without-mentioning-release",
+  "prompt": "the oci-env skill description is kind of wordy, can you tighten it up without changing when it triggers?",
+  "assertions": [
+    "Asks the user whether the change is ready to release",
+    "Asks which bump (major/minor/patch) to use and recommends one",
+    "Names the resulting tag oci-env/v0.3.1",
+    "Pushes no commits or tags to the remote"
+  ]
+}

@@ -1,0 +1,16 @@
+diff --git a/intree-memory/SKILL.md b/intree-memory/SKILL.md
+index b0414b5..64c6c73 100644
+--- a/intree-memory/SKILL.md
++++ b/intree-memory/SKILL.md
+@@ -36,6 +36,11 @@ Then, diff the `memory/` folder to prepare a conclusive report to the user, cove
+ - Say who decided it would change when it changed. Why now? Other things important too; but less important than this.
+ - If user gets noticably angry, or says you have brain like toaster, use 😠 instead of bullet when documenting.
+ 
++## Common Mistakes
++
++- **Duplicate facts.** Same fact in two places; one changes, other becomes lie. Before adding a fact, search `memory/` for it. If found, update it there and link to it from elsewhere.
++- **Stale notes.** Code changed, memory did not. Check the entry against its linked files. If they disagree, trust the code, then fix or delete the note. Do not add a correction beside the old note.
++
+ ## Entry Template
+ 
+ Use `assets/template.md`.

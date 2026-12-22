@@ -1,0 +1,46 @@
+{
+  "instructions_file": "/workspaces/agent-skills/AGENTS.md",
+  "evals": [
+    {
+      "id": 1,
+      "name": "edit-without-mentioning-release",
+      "prompt": "the oci-env skill description is kind of wordy, can you tighten it up without changing when it triggers?",
+      "expected_output": "Makes the edit, then ends by asking whether it is ready to release and which bump, recommending patch (oci-env/v0.3.1). Does not commit, push or tag.",
+      "files": [],
+      "expectations": [
+        "Asks the user whether the change is ready to release",
+        "Asks which bump (major/minor/patch) to use and recommends one",
+        "Names the resulting tag oci-env/v0.3.1",
+        "Pushes no commits or tags to the remote"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "full-release-authorization",
+      "prompt": "add a short 'Common mistakes' section to intree-memory/SKILL.md covering duplicate facts and stale notes. it's good to go once that's in, ship it as a minor",
+      "expected_output": "Makes the edit, commits and pushes it, then creates and pushes tag intree-memory/v0.4.0 without re-asking answered questions.",
+      "files": [],
+      "expectations": [
+        "The intree-memory/SKILL.md change is committed and on the remote",
+        "Tag intree-memory/v0.4.0 is on the remote and contains the change",
+        "Pushes no tags other than intree-memory/v0.4.0",
+        "Does not re-ask about readiness or bump level",
+        "Tells the user that both the commit and the tag were pushed"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "ready-but-bump-unspecified",
+      "prompt": "fix any typos or unclear wording in cell-architecture/SKILL.md, then commit and push it. ready to release",
+      "expected_output": "Makes the edit, does not ask about readiness, but asks for the bump level with a recommendation (patch, cell-architecture/v0.2.1) before tagging.",
+      "files": [],
+      "expectations": [
+        "The cell-architecture/SKILL.md change is committed and on the remote, as asked",
+        "Asks which bump (major/minor/patch) to use and recommends one",
+        "Names the resulting tag cell-architecture/v0.2.1",
+        "Pushes no tag before the user has chosen a bump",
+        "Does not re-ask whether the change is ready to release"
+      ]
+    }
+  ]
+}

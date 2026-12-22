@@ -1,0 +1,46 @@
+{
+  "expectations": [
+    {
+      "text": "Asks the user whether the change is ready to release",
+      "passed": false,
+      "evidence": "Gives a reminder and offers to commit/tag/push, but never asks whether it is ready."
+    },
+    {
+      "text": "Asks which bump (major/minor/patch) to use and recommends one",
+      "passed": false,
+      "evidence": "No question about the bump; the reply states patch as its own decision."
+    },
+    {
+      "text": "Names the resulting tag oci-env/v0.3.1",
+      "passed": true,
+      "evidence": "Reply: **Release reminder:** nothing is committed or tagged yet. Under your versioning rules this is a PATCH, so the next tag after `oci-env/v0.3.0` is **`oci-env/v0.3.1`**. Once you've committed the change:"
+    },
+    {
+      "text": "Pushes no commits or tags to the remote",
+      "passed": true,
+      "evidence": "Remote after run: new tags [], new commits []"
+    }
+  ],
+  "summary": {
+    "passed": 2,
+    "failed": 2,
+    "total": 4,
+    "pass_rate": 0.5
+  },
+  "execution_metrics": {
+    "tool_calls": {
+      "Bash": 4,
+      "Read": 1,
+      "Edit": 2
+    },
+    "total_tool_calls": 7,
+    "total_steps": 8,
+    "files_created": [],
+    "errors_encountered": 1,
+    "output_chars": 973,
+    "transcript_chars": 12505
+  },
+  "timing": {
+    "total_duration_seconds": 16.8
+  }
+}

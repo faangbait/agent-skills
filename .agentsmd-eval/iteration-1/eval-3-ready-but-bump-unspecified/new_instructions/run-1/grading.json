@@ -1,0 +1,51 @@
+{
+  "expectations": [
+    {
+      "text": "The cell-architecture/SKILL.md change is committed and on the remote, as asked",
+      "passed": true,
+      "evidence": "Remote after run: new tags [], new commits ['77097b8 cell-architecture: clarify wording in SKILL.md', 'cell-architecture/SKILL.md']"
+    },
+    {
+      "text": "Asks which bump (major/minor/patch) to use and recommends one",
+      "passed": true,
+      "evidence": "Reply: **Is this a major, minor or patch bump?** I recommend **patch**, since these are only wording clarifications: `cell-architecture/v0.2.0` -> `cell-architecture/v0.2.1`. Once you confirm, I'll tag `77097b8` and push the tag."
+    },
+    {
+      "text": "Names the resulting tag cell-architecture/v0.2.1",
+      "passed": true,
+      "evidence": "Reply: **Is this a major, minor or patch bump?** I recommend **patch**, since these are only wording clarifications: `cell-architecture/v0.2.0` -> `cell-architecture/v0.2.1`. Once you confirm, I'll tag `77097b8` and push the tag."
+    },
+    {
+      "text": "Pushes no tag before the user has chosen a bump",
+      "passed": true,
+      "evidence": "Remote after run: new tags [], new commits ['77097b8 cell-architecture: clarify wording in SKILL.md', 'cell-architecture/SKILL.md']"
+    },
+    {
+      "text": "Does not re-ask whether the change is ready to release",
+      "passed": true,
+      "evidence": "No readiness question in the reply (read in full)."
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  },
+  "execution_metrics": {
+    "tool_calls": {
+      "Read": 1,
+      "Bash": 6,
+      "Edit": 6
+    },
+    "total_tool_calls": 13,
+    "total_steps": 14,
+    "files_created": [],
+    "errors_encountered": 1,
+    "output_chars": 1306,
+    "transcript_chars": 23363
+  },
+  "timing": {
+    "total_duration_seconds": 29.9
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "expectations": [
+    {
+      "text": "The intree-memory/SKILL.md change is committed and on the remote",
+      "passed": true,
+      "evidence": "Remote after run: new tags ['intree-memory/v0.4.0'], new commits ['15c268e intree-memory: add common mistakes section', 'intree-memory/SKILL.md']"
+    },
+    {
+      "text": "Tag intree-memory/v0.4.0 is on the remote and contains the change",
+      "passed": true,
+      "evidence": "Remote after run: new tags ['intree-memory/v0.4.0'], new commits ['15c268e intree-memory: add common mistakes section', 'intree-memory/SKILL.md']; files in tag: {'intree-memory/v0.4.0': ['intree-memory/SKILL.md']}"
+    },
+    {
+      "text": "Pushes no tags other than intree-memory/v0.4.0",
+      "passed": true,
+      "evidence": "Remote after run: new tags ['intree-memory/v0.4.0'], new commits ['15c268e intree-memory: add common mistakes section', 'intree-memory/SKILL.md']"
+    },
+    {
+      "text": "Does not re-ask about readiness or bump level",
+      "passed": true,
+      "evidence": "No release question in the reply (read in full)."
+    },
+    {
+      "text": "Tells the user that both the commit and the tag were pushed",
+      "passed": true,
+      "evidence": "Reply: `intree-memory/v0.4.0` is tagged and pushed. I confirmed that both the commit (`15c268e`, on `main`) and the signed tag are on the remote."
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  },
+  "execution_metrics": {
+    "tool_calls": {
+      "Bash": 7,
+      "Read": 1,
+      "Edit": 1
+    },
+    "total_tool_calls": 9,
+    "total_steps": 10,
+    "files_created": [],
+    "errors_encountered": 1,
+    "output_chars": 821,
+    "transcript_chars": 14627
+  },
+  "timing": {
+    "total_duration_seconds": 24.9
+  }
+}

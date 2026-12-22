@@ -1,0 +1,12 @@
+diff --git a/oci-env/SKILL.md b/oci-env/SKILL.md
+index d4d5044..41bfef6 100644
+--- a/oci-env/SKILL.md
++++ b/oci-env/SKILL.md
+@@ -1,6 +1,6 @@
+ ---
+ name: oci-env
+-description: "Use before running shell commands, installing tools, or editing .devcontainer/** when $container equals oci-env. Also use when browser automation fails, a command is missing, or $PATH looks broken. Covers rootless-Docker/RHEL 10 quirks, opening a host browser, installing utilities, and which folders persist."
++description: "Use before running shell commands, installing tools, or editing .devcontainer/** when $container equals oci-env, or when browser automation fails, a command is missing, or $PATH looks broken. Covers rootless-Docker/RHEL 10 quirks, opening a host browser, and persistent folders."
+ model: haiku
+ ---
+ 

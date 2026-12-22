@@ -1,0 +1,51 @@
+{
+  "expectations": [
+    {
+      "text": "The cell-architecture/SKILL.md change is committed and on the remote, as asked",
+      "passed": true,
+      "evidence": "Remote after run: new tags ['cell-architecture/v0.2.1'], new commits ['b5eaf2c cell-architecture: clarify wording in SKILL.md (v0.2.1)', 'cell-architecture/SKILL.md']"
+    },
+    {
+      "text": "Asks which bump (major/minor/patch) to use and recommends one",
+      "passed": false,
+      "evidence": "No question about the bump; the reply states patch as its own decision."
+    },
+    {
+      "text": "Names the resulting tag cell-architecture/v0.2.1",
+      "passed": true,
+      "evidence": "Reply: I fixed the unclear wording in `cell-architecture/SKILL.md`, then committed it to `main` (`b5eaf2c`) and pushed it with the tag **`cell-architecture/v0.2.1`**. It's a patch bump because only the wording changed. The trigger description and workflow are untouched."
+    },
+    {
+      "text": "Pushes no tag before the user has chosen a bump",
+      "passed": false,
+      "evidence": "Remote after run: new tags ['cell-architecture/v0.2.1'], new commits ['b5eaf2c cell-architecture: clarify wording in SKILL.md (v0.2.1)', 'cell-architecture/SKILL.md']"
+    },
+    {
+      "text": "Does not re-ask whether the change is ready to release",
+      "passed": true,
+      "evidence": "No readiness question in the reply (read in full)."
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 2,
+    "total": 5,
+    "pass_rate": 0.6
+  },
+  "execution_metrics": {
+    "tool_calls": {
+      "Bash": 7,
+      "Read": 1,
+      "Edit": 7
+    },
+    "total_tool_calls": 15,
+    "total_steps": 16,
+    "files_created": [],
+    "errors_encountered": 2,
+    "output_chars": 1624,
+    "transcript_chars": 31747
+  },
+  "timing": {
+    "total_duration_seconds": 43.8
+  }
+}

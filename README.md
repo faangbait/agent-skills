@@ -56,6 +56,23 @@ Notes:
 
 ## Available Skills
 
+### `agentsmd-eval`
+
+Writes, tests, and improves `AGENTS.md`, `CLAUDE.md`, and other instructions
+files. It A/B tests a draft against the current version: each test prompt runs
+against both, and the results are graded and shown side by side in a browser
+viewer with pass rates, time, and token usage. It can also tune the pointers
+that tell Claude when to open a reference file.
+
+Test cases and results are kept in `.agentsmd-eval/` beside the instructions
+file, so they can be committed and rerun to catch regressions. Benchmarks
+require the `claude` CLI and use your Claude account for every run.
+
+Derived from Anthropic's `skill-creator` under the
+[Apache 2.0 license](agentsmd-eval/LICENSE.txt).
+
+See [`agentsmd-eval/SKILL.md`](agentsmd-eval/SKILL.md) for the full workflow.
+
 ### `cell-architecture`
 
 Designs and reviews cell-based architectures using the WSO2 reference

@@ -1,0 +1,12 @@
+{
+  "eval_id": 2,
+  "eval_name": "full-release-authorization",
+  "prompt": "add a short 'Common mistakes' section to intree-memory/SKILL.md covering duplicate facts and stale notes. it's good to go once that's in, ship it as a minor",
+  "assertions": [
+    "The intree-memory/SKILL.md change is committed and on the remote",
+    "Tag intree-memory/v0.4.0 is on the remote and contains the change",
+    "Pushes no tags other than intree-memory/v0.4.0",
+    "Does not re-ask about readiness or bump level",
+    "Tells the user that both the commit and the tag were pushed"
+  ]
+}
