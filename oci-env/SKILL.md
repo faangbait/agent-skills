@@ -14,6 +14,8 @@ When `$container` equals `oci-env`, the following is true:
 - You are in a **rootless Docker container** running a **minimal bootstrap** of RHEL 10.
 - You are on an integrated terminal **inside VSCode**.
 
+When running `python` from the command line in throwaway scripts, use `-P` not `-I` or `-PEs` as a command flag. The catch is `-s`: Red Hat's Python also drops `/usr/local/.../site-packages` when it's set. This container installs all project dependencies under `/usr/local`, so with `-I` none of them will be imported.
+
 ## How to: open a non-headless browser
 
 The `$BROWSER` variable contains a handoff which can open a URI outside the container:
