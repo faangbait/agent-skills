@@ -1,19 +1,11 @@
 {
     "name": "meta.middleware",
     "image": "faangbait/workspaces:agents",
-    "containerEnv": {},
-    "customizations": {
-        "vscode": {
-            "extensions": [],
-            "mcp": {},
-            "settings": {}
-        }
-    },
     "features": {
         "ghcr.io/faangbait/dnf-features/claude:1": {},
         "ghcr.io/faangbait/dnf-features/secure-containers:1": {},
         "ghcr.io/faangbait/dnf-features/faangbait-skills:1": {
-            "skills": "human-in-the-loop-runbook standardized-devcontainers intree-memory write-like-sage"
+            "skills": "write-like-sage"
         }
     }
 }
