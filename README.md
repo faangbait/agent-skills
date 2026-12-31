@@ -87,6 +87,18 @@ reviewing existing designs. The full reference ships in
 See [`cell-architecture/SKILL.md`](cell-architecture/SKILL.md) for the design
 and review workflow.
 
+### `configure-github-repo`
+
+Applies or audits a standard set of GitHub repository settings: enabled
+features, merge and squash behavior, auto-merge, head branch cleanup, Actions
+approval permissions, Dependabot, and the `CLAUDE_CODE_OAUTH_TOKEN` secret.
+The bundled `scripts/configure.sh` only reads unless given `--apply`, and reads
+the settings back after writing. Settings without a GitHub API are listed for
+you to set by hand. Requires `gh` with admin access to the repository.
+
+See [`configure-github-repo/SKILL.md`](configure-github-repo/SKILL.md) for the
+standard and workflow.
+
 ### `human-in-the-loop-runbook`
 
 An escalation policy, not general HITL philosophy — it answers one narrow
